@@ -1,23 +1,36 @@
 class Plant:
-    name: str
-    height: int
-    age: int
+    def __init__(self, name: str, height: int, age: int) -> None:
+        self.name: str = name
+        self.height: float = height
+        self.age_days: int = age
+
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        print(f"{self.name}: {(round(self.height, 2))}cm, {self.age_days} days old")
+    
+    def grow(self) -> None:
+        growth = 0.8
+        self.height += growth    
+
+    def age(self) -> None:
+        age_days = 1
+        self.age_days += age_days
+
 
 def ft_plant_growth() -> None:
-
-    rose = Plant()
-    rose.name = "Rose"
-    rose.age = 30
-    rose.height = 25
-    height_i = rose.height
+    
+    print("=== Garden Plant Growth ===")
+    rose = Plant("Rose", 30, 25)
     rose.show()
+    height_init = rose.height
+    for i in range(1,8):
+        rose.grow()
+        print(f"=== Day {i} ===")
+        rose.age()
+        rose.show()
+    growth_week = rose.height - height_init
+    print(f"Grow this week: {round((growth_week), 2)}")
 
-
-
-print()
 
 if __name__== "__main__":
     ft_plant_growth()
