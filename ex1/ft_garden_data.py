@@ -4,7 +4,7 @@ class Plant:
         self.height: int = height
         self.age: int = age
 
-    def show(self) -> None:#nesse programa a principal diferença foi que agora usamos o def show para 
+    def show(self) -> None:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
 
